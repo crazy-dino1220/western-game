@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>拓荒無法紀 遊戲企畫書</title>
+<style>
+  :root{
+    --bg-paper:#faf4e8;
+    --ink:#3a2a1d;
+    --ink-soft:#6b5541;
+    --accent:#b5502e;
+    --accent-dark:#7c3620;
+    --accent-gold:#c9922e;
+    --accent-sage:#5c6e4f;
+    --line:#d8c7a8;
+    --panel:#f1e6d1;
+    --night:#2b2a3d;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  @page{ size:210mm 297mm; margin:0; }
+  body{
+    font-family:"Microsoft JhengHei","PingFang TC","Heiti TC",sans-serif;
+    color:var(--ink);
+    background:#ddd;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .page{
+    width:210mm;
+    height:297mm;
+    padding:16mm 16mm;
+    margin:0 auto;
+    background:var(--bg-paper);
+    position:relative;
+    page-break-after:always;
+    page-break-inside:avoid;
+    break-inside:avoid;
+    overflow:hidden;
+  }
+  .page:last-child{page-break-after:auto;}
+  @media print{
+    html,body{width:210mm;height:297mm;}
+    .page{margin:0;}
+  }
+  .kicker{
+    font-size:12px;
+    letter-spacing:3px;
+    color:var(--accent-dark);
+    font-weight:bold;
+    text-transform:uppercase;
+  }
+  h1{font-size:30px;color:var(--accent-dark);margin:4px 0 2px;}
+  h2{font-size:21px;color:var(--accent-dark);margin:0 0 10px;border-bottom:3px solid var(--accent-gold);padding-bottom:6px;}
+  h3{font-size:15px;color:var(--accent);margin:14px 0 6px;}
+  p{font-size:12.5px;line-height:1.75;color:var(--ink-soft);margin:4px 0;}
+  .section-num{
+    display:inline-block;
+    background:var(--accent-dark);
+    color:#f1e6d1;
+    font-size:11px;
+    padding:2px 10px;
+    border-radius:2px;
+    margin-bottom:6px;
+    letter-spacing:2px;
+  }
+  .footer{
+    position:absolute;
+    bottom:10mm;left:16mm;right:16mm;
+    display:flex;justify-content:space-between;
+    font-size:10px;color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-top:5px;
+  }
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  td,th{border:1px solid var(--line);padding:7px 10px;text-align:left;color:var(--ink-soft);}
+  th{background:var(--panel);color:var(--accent-dark);width:110px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:12px 14px;
+  }
+  .tag{
+    display:inline-block;
+    background:var(--accent-sage);
+    color:#fff;
+    font-size:10px;
+    padding:2px 8px;
+    border-radius:10px;
+    margin-right:4px;
+  }
+  .swatch{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+  .swatch div{width:70px;text-align:center;font-size:10px;color:var(--ink-soft);}
+  .swatch div span{display:block;height:40px;border-radius:4px;margin-bottom:4px;border:1px solid rgba(0,0,0,.15);}
+
+  /* COVER */
+  .cover{display:flex;flex-direction:column;justify-content:space-between;height:265mm;}
+  .cover-title{margin-top:60px;}
+  .cover-title .en{color:var(--ink-soft);font-size:13px;letter-spacing:4px;}
+  .cover-title h1{font-size:46px;margin-top:10px;}
+  .cover-title .sub{font-size:16px;color:var(--accent);margin-top:6px;}
+  .meta-box{
+    border:1px solid var(--ink);
+    padding:10px 16px;
+    width:260px;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .meta-box div{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line);}
+  .meta-box div:last-child{border-bottom:none;}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 : COVER ============ -->
+<div class="page cover">
+  <div>
+    <div class="kicker">MIDTERM PROJECT · GAME DESIGN DOCUMENT</div>
+  </div>
+
+  <svg viewBox="0 0 780 420" style="width:100%;height:280px;margin-top:10px;">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e8b86d"/>
+        <stop offset="55%" stop-color="#e59a4e"/>
+        <stop offset="100%" stop-color="#c9622f"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="780" height="420" fill="url(#sky)"/>
+    <circle cx="610" cy="120" r="70" fill="#fbe4a8" opacity="0.9"/>
+    <!-- mountains -->
+    <polygon points="0,320 120,190 230,320" fill="#8a4a2e" opacity="0.85"/>
+    <polygon points="90,320 260,150 420,320" fill="#7c3620" opacity="0.9"/>
+    <polygon points="330,320 500,200 640,320" fill="#8a4a2e" opacity="0.85"/>
+    <polygon points="560,320 700,210 780,320" fill="#7c3620" opacity="0.9"/>
+    <!-- ground -->
+    <rect x="0" y="315" width="780" height="105" fill="#5c3b22"/>
+    <!-- cactus silhouettes -->
+    <g fill="#3a2a1d">
+      <rect x="80" y="250" width="16" height="80" rx="8"/>
+      <rect x="55" y="270" width="16" height="45" rx="8"/>
+      <rect x="105" y="265" width="16" height="55" rx="8"/>
+      <rect x="650" y="240" width="18" height="90" rx="9"/>
+      <rect x="622" y="262" width="16" height="50" rx="8"/>
+      <rect x="678" y="258" width="16" height="55" rx="8"/>
+    </g>
+    <!-- lone rider silhouette -->
+    <g transform="translate(370,255)" fill="#241a10">
+      <ellipse cx="30" cy="55" rx="34" ry="9"/>
+      <rect x="4" y="30" width="55" height="20" rx="8"/>
+      <rect x="2" y="18" width="16" height="22" rx="6"/>
+      <rect x="44" y="12" width="16" height="22" rx="6"/>
+      <circle cx="16" cy="8" r="9"/>
+      <rect x="9" y="-2" width="20" height="6" rx="2"/>
+      <rect x="20" y="15" width="7" height="18"/>
+    </g>
+    <!-- railway -->
+    <g stroke="#2b1c10" stroke-width="3">
+      <line x1="0" y1="400" x2="780" y2="400"/>
+      <line x1="0" y1="412" x2="780" y2="412"/>
+    </g>
+  </svg>
+
+  <div class="cover-title">
+    <div class="en">WESTERN OUTLAW SHOOTER · 2D ACTION GAME</div>
+    <h1>拓荒無法紀</h1>
+    <div class="sub">A Frontier Bounty Hunter's Tale — 2D 橫向清版射擊遊戲企畫書</div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;">
+    <p style="max-width:380px;">以 1865～1890 年代美國西部拓荒時代為背景，結合<b>清版射擊</b>與<b>頭目決鬥 QTE</b> 玩法，
+    在娛樂性之外穿插真實歷史脈絡與知識點，呈現好萊塢形象之外的西部拓荒時代。</p>
+    <div class="meta-box">
+      <div><span>類型</span><span>2D 橫向清版射擊</span></div>
+      <div><span>時代背景</span><span>美國西部拓荒時代</span></div>
+      <div><span>平台</span><span>單機 / 瀏覽器 (HTML5)</span></div>
+      <div><span>關卡數</span><span>5 關 + 終章頭目</span></div>
+      <div><span>版本</span><span>Draft v1.0</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>01</span></div>
+</div>
+
+<!-- ============ PAGE 2 : OVERVIEW ============ -->
+<div class="page">
+  <div class="section-num">01 · 專案總覽</div>
+  <h2>遊戲總覽 Game Overview</h2>
+
+  <table>
+    <tr><th>遊戲名稱</th><td>拓荒無法紀（暫名）</td></tr>
+    <tr><th>遊戲類型</th><td>2D 橫向捲軸清版射擊（Run &amp; Gun）＋ 頭目決鬥反應（QTE）</td></tr>
+    <tr><th>歷史背景</th><td>美國西部拓荒時代（1865–1890s），南北戰爭結束後的西進運動、淘金熱、鐵路建設時期</td></tr>
+    <tr><th>玩家視角</th><td>側視角 2D，角色左右移動／射擊／掩體躲避</td></tr>
+    <tr><th>核心體驗</th><td>一般關卡「清掉雜兵、往前推進」＋ 關底「頭目一對一決鬥」的雙節奏設計</td></tr>
+    <tr><th>教育定位</th><td>每關穿插歷史小知識卡片，呈現西部拓荒時代真實樣貌與好萊塢形象的落差</td></tr>
+  </table>
+
+  <h3>設計理念</h3>
+  <p>多數西部題材作品把牛仔塑造成單純的動作英雄，本作希望在保留射擊動作的爽快感之餘，
+  透過關卡場景、小知識卡片與劇情事件，讓玩家理解西部拓荒時代真實的社會樣貌——
+  淘金熱潮、鐵路壟斷、原住民衝突等歷史切面，而非僅止於槍戰娛樂。</p>
+
+  <div class="grid2" style="margin-top:14px;">
+    <div class="card">
+      <h3 style="margin-top:0;">玩家目標</h3>
+      <p>扮演賞金獵人，沿鐵路線向西追捕一個惡名昭彰的幫派，從小鎮一路追到最終的對決。</p>
+      <span class="tag">動作</span><span class="tag">歷史</span><span class="tag">單機</span>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">目標族群</h3>
+      <p>喜歡《Metal Slug》式清版射擊、對西部片 / 歷史題材有興趣的玩家；也適合作為歷史教育輔助教材。</p>
+      <span class="tag">動作遊戲玩家</span><span class="tag">歷史愛好者</span>
+    </div>
+  </div>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>02</span></div>
+</div>
+
+<!-- ============ PAGE 3 : STORY / TIMELINE ============ -->
+<div class="page">
+  <div class="section-num">02 · 世界觀與時代背景</div>
+  <h2>故事背景 Story &amp; Timeline</h2>
+  <p>故事發生在南北戰爭結束後的西部拓荒時期。玩家操控的賞金獵人曾是戰爭退伍軍人，
+  戰後投身鐵路公司懸賞工作，一路追緝劫掠鐵路與城鎮的「黑鴉幫」，沿途見證西部拓荒時代的
+  繁榮與矛盾：淘金熱的瘋狂、鐵路建設的壓榨、牧場主與移民的衝突。</p>
+
+  <svg viewBox="0 0 760 170" style="width:100%;height:170px;margin-top:10px;">
+    <line x1="30" y1="90" x2="730" y2="90" stroke="#b5502e" stroke-width="4"/>
+    <!-- nodes -->
+    <g font-size="11" fill="#6b5541">
+      <g transform="translate(60,90)">
+        <circle r="9" fill="#7c3620"/>
+        <text x="0" y="-18" text-anchor="middle" fill="#3a2a1d" font-weight="bold">1865</text>
+        <text x="0" y="34" text-anchor="middle">南北戰爭結束</text>
+        <text x="0" y="48" text-anchor="middle">退伍軍人西進</text>
+      </g>
+      <g transform="translate(230,90)">
+        <circle r="9" fill="#c9922e"/>
+        <text x="0" y="-18" text-anchor="middle" fill="#3a2a1d" font-weight="bold">1869</text>
+        <text x="0" y="34" text-anchor="middle">橫貫大陸鐵路</text>
+        <text x="0" y="48" text-anchor="middle">完工通車</text>
+      </g>
+      <g transform="translate(400,90)">
+        <circle r="9" fill="#5c6e4f"/>
+        <text x="0" y="-18" text-anchor="middle" fill="#3a2a1d" font-weight="bold">1870s</text>
+        <text x="0" y="34" text-anchor="middle">淘金熱潮</text>
+        <text x="0" y="48" text-anchor="middle">與礦城興起</text>
+      </g>
+      <g transform="translate(570,90)">
+        <circle r="9" fill="#7c3620"/>
+        <text x="0" y="-18" text-anchor="middle" fill="#3a2a1d" font-weight="bold">1880s</text>
+        <text x="0" y="34" text-anchor="middle">牧場經濟</text>
+        <text x="0" y="48" text-anchor="middle">與土地衝突</text>
+      </g>
+      <g transform="translate(700,90)">
+        <circle r="10" fill="#b5502e"/>
+        <text x="0" y="-18" text-anchor="middle" fill="#3a2a1d" font-weight="bold">遊戲</text>
+        <text x="0" y="34" text-anchor="middle">故事主線</text>
+        <text x="0" y="48" text-anchor="middle">發生於此</text>
+      </g>
+    </g>
+  </svg>
+
+  <h3>主要角色設定</h3>
+  <div class="grid2">
+    <div class="card">
+      <b>主角：艾力．韋恩（玩家）</b>
+      <p>前聯邦軍士兵，戰後成為獨行賞金獵人，使用柯爾特左輪手槍與溫徹斯特步槍，冷靜寡言，身負追捕黑鴉幫的委託。</p>
+    </div>
+    <div class="card">
+      <b>反派：黑鴉幫首領「響尾蛇」摩根</b>
+      <p>鐵路劫案的主謀，手下控制多個礦城與牧場，最終在終幕小鎮與玩家正面對決。</p>
+    </div>
+  </div>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>03</span></div>
+</div>
+
+<!-- ============ PAGE 4 : CORE LOOP ============ -->
+<div class="page">
+  <div class="section-num">03 · 核心玩法</div>
+  <h2>核心遊戲迴圈 Core Gameplay Loop</h2>
+  <p>遊戲的節奏在「清版射擊」與「頭目決鬥」兩種玩法間交替：大部分時間玩家在關卡裡清除雜兵、
+  往前推進；每一關尾聲會切換成一對一的西部對峙決鬥，作為該關卡的高潮。</p>
+
+  <svg viewBox="0 0 760 230" style="width:100%;height:230px;margin-top:8px;">
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L8,3 L0,6 Z" fill="#7c3620"/>
+      </marker>
+    </defs>
+    <!-- boxes -->
+    <g font-size="12" text-anchor="middle">
+      <rect x="20" y="40" width="120" height="55" rx="8" fill="#f1e6d1" stroke="#b5502e" stroke-width="2"/>
+      <text x="80" y="63" fill="#3a2a1d" font-weight="bold">進入關卡</text>
+      <text x="80" y="80" fill="#6b5541" font-size="10">場景 / 劇情卡片</text>
+
+      <rect x="180" y="40" width="130" height="55" rx="8" fill="#f1e6d1" stroke="#b5502e" stroke-width="2"/>
+      <text x="245" y="63" fill="#3a2a1d" font-weight="bold">清版射擊</text>
+      <text x="245" y="80" fill="#6b5541" font-size="10">移動／掩體／射擊雜兵</text>
+
+      <rect x="350" y="40" width="130" height="55" rx="8" fill="#f1e6d1" stroke="#b5502e" stroke-width="2"/>
+      <text x="415" y="63" fill="#3a2a1d" font-weight="bold">撿拾補給</text>
+      <text x="415" y="80" fill="#6b5541" font-size="10">子彈／生命／炸藥</text>
+
+      <rect x="520" y="40" width="130" height="55" rx="8" fill="#f1e6d1" stroke="#b5502e" stroke-width="2"/>
+      <text x="585" y="63" fill="#3a2a1d" font-weight="bold">抵達關底</text>
+      <text x="585" y="80" fill="#6b5541" font-size="10">觸發頭目登場</text>
+
+      <rect x="520" y="140" width="130" height="60" rx="8" fill="#2b2a3d" stroke="#c9922e" stroke-width="2"/>
+      <text x="585" y="163" fill="#f1e6d1" font-weight="bold">頭目決鬥 QTE</text>
+      <text x="585" y="180" fill="#dcd2c0" font-size="10">拔槍反應＋近戰連段</text>
+
+      <rect x="340" y="140" width="130" height="60" rx="8" fill="#5c6e4f" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="405" y="163" fill="#fff" font-weight="bold">決鬥成功</text>
+      <text x="405" y="180" fill="#eee" font-size="10">過關 ／ 下一關</text>
+
+      <rect x="160" y="140" width="130" height="60" rx="8" fill="#b5502e" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="225" y="163" fill="#fff" font-weight="bold">決鬥失敗</text>
+      <text x="225" y="180" fill="#f6e9d8" font-size="10">扣血／重新挑戰</text>
+    </g>
+    <!-- arrows -->
+    <g stroke="#7c3620" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M140,67 L178,67"/>
+      <path d="M310,67 L348,67"/>
+      <path d="M480,67 L518,67"/>
+      <path d="M585,96 L585,138"/>
+      <path d="M520,170 L472,170"/>
+      <path d="M340,170 L292,170"/>
+      <path d="M225,140 C225,110 150,110 80,96"/>
+    </g>
+  </svg>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>04</span></div>
+</div>
+
+<!-- ============ PAGE 5 : CONTROLS ============ -->
+<div class="page">
+  <div class="section-num">03 · 核心玩法</div>
+  <h2>操作方式 Controls</h2>
+  <p>操作設計以簡單直覺為原則：鍵盤控制移動與動作，滑鼠控制瞄準與射擊方向，方便快速上手。</p>
+
+  <svg viewBox="0 0 760 260" style="width:100%;height:260px;margin-top:10px;">
+    <!-- keyboard -->
+    <g>
+      <rect x="20" y="20" width="60" height="50" rx="6" fill="#f1e6d1" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="50" y="50" text-anchor="middle" font-size="16" font-weight="bold">A</text>
+      <rect x="90" y="20" width="60" height="50" rx="6" fill="#f1e6d1" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="120" y="50" text-anchor="middle" font-size="16" font-weight="bold">D</text>
+      <text x="85" y="95" text-anchor="middle" font-size="11" fill="#6b5541">左右移動</text>
+
+      <rect x="20" y="120" width="130" height="50" rx="6" fill="#f1e6d1" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="85" y="150" text-anchor="middle" font-size="15" font-weight="bold">SPACE</text>
+      <text x="85" y="192" text-anchor="middle" font-size="11" fill="#6b5541">跳躍／翻滾躲避</text>
+
+      <rect x="20" y="212" width="130" height="38" rx="6" fill="#f1e6d1" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="85" y="236" text-anchor="middle" font-size="13" font-weight="bold">S（長按）</text>
+      <text x="85" y="258" text-anchor="middle" font-size="10" fill="#6b5541" display="none"></text>
+    </g>
+    <text x="85" y="263" text-anchor="middle" font-size="11" fill="#6b5541">蹲下 ／ 進入掩體</text>
+
+    <!-- mouse -->
+    <g transform="translate(260,20)">
+      <rect x="0" y="0" width="90" height="130" rx="40" fill="#f1e6d1" stroke="#3a2a1d" stroke-width="2"/>
+      <line x1="45" y1="0" x2="45" y2="55" stroke="#3a2a1d" stroke-width="2"/>
+      <rect x="2" y="2" width="42" height="50" rx="20" fill="#e3c98f"/>
+      <text x="45" y="90" text-anchor="middle" font-size="11" fill="#6b5541">移動滑鼠</text>
+      <text x="45" y="105" text-anchor="middle" font-size="11" fill="#6b5541">瞄準方向</text>
+      <text x="45" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#3a2a1d">左鍵：射擊</text>
+      <text x="45" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#3a2a1d">右鍵：瞄準鏡</text>
+    </g>
+
+    <!-- QTE prompt example -->
+    <g transform="translate(430,10)">
+      <rect x="0" y="0" width="300" height="200" rx="10" fill="#2b2a3d"/>
+      <text x="150" y="28" text-anchor="middle" fill="#c9922e" font-size="13" font-weight="bold">頭目決鬥 QTE 操作提示</text>
+      <circle cx="60" cy="90" r="26" fill="none" stroke="#c9922e" stroke-width="4" stroke-dasharray="140" stroke-dashoffset="40"/>
+      <text x="60" y="97" text-anchor="middle" fill="#fff" font-size="18" font-weight="bold">3</text>
+      <text x="60" y="135" text-anchor="middle" fill="#dcd2c0" font-size="10">拔槍倒數</text>
+
+      <rect x="110" y="70" width="46" height="46" rx="8" fill="#b5502e"/>
+      <text x="133" y="99" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">F</text>
+      <text x="133" y="135" text-anchor="middle" fill="#dcd2c0" font-size="10">快速拔槍</text>
+
+      <rect x="175" y="70" width="46" height="46" rx="8" fill="#5c6e4f"/>
+      <text x="198" y="99" text-anchor="middle" fill="#fff" font-size="16" font-weight="bold">←→</text>
+      <text x="198" y="135" text-anchor="middle" fill="#dcd2c0" font-size="10">近戰連段方向</text>
+
+      <text x="150" y="175" text-anchor="middle" fill="#f6e9d8" font-size="10">時機抓準＝完美反擊，失誤將被對手搶先開槍</text>
+    </g>
+  </svg>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>05</span></div>
+</div>
+
+<!-- ============ PAGE 6 : LEVEL MAP ============ -->
+<div class="page">
+  <div class="section-num">04 · 關卡設計</div>
+  <h2>關卡地圖總覽 Level Map</h2>
+  <p>全遊戲共五個關卡，沿著鐵路線由東向西推進，場景與難度逐步升級，最終在終幕小鎮迎來與
+  黑鴉幫首領的最終決鬥。</p>
+
+  <svg viewBox="0 0 760 260" style="width:100%;height:260px;margin-top:10px;">
+    <path d="M40,160 C150,60 250,230 360,140 S520,60 620,150 S700,200 720,160" stroke="#8a4a2e" stroke-width="6" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
+    <!-- level 1 -->
+    <g transform="translate(40,160)">
+      <circle r="22" fill="#c9922e" stroke="#3a2a1d" stroke-width="2"/>
+      <text y="5" text-anchor="middle" font-size="14">🏘</text>
+      <text y="-34" text-anchor="middle" font-size="11" font-weight="bold" fill="#3a2a1d">第一關</text>
+      <text y="48" text-anchor="middle" font-size="10" fill="#6b5541">鐵路小鎮</text>
+      <text y="60" text-anchor="middle" font-size="9" fill="#6b5541">教學關</text>
+    </g>
+    <g transform="translate(220,90)">
+      <circle r="22" fill="#9a7b4f" stroke="#3a2a1d" stroke-width="2"/>
+      <text y="5" text-anchor="middle" font-size="14">⛏</text>
+      <text y="-34" text-anchor="middle" font-size="11" font-weight="bold" fill="#3a2a1d">第二關</text>
+      <text y="48" text-anchor="middle" font-size="10" fill="#6b5541">淘金礦坑</text>
+      <text y="60" text-anchor="middle" font-size="9" fill="#6b5541">破壞場景機制</text>
+    </g>
+    <g transform="translate(390,180)">
+      <circle r="22" fill="#2b2a3d" stroke="#3a2a1d" stroke-width="2"/>
+      <text y="5" text-anchor="middle" font-size="14" fill="#fff">🌙</text>
+      <text y="-34" text-anchor="middle" font-size="11" font-weight="bold" fill="#3a2a1d">第三關</text>
+      <text y="48" text-anchor="middle" font-size="10" fill="#6b5541">牧場夜襲</text>
+      <text y="60" text-anchor="middle" font-size="9" fill="#6b5541">視野限制機制</text>
+    </g>
+    <g transform="translate(560,95)">
+      <circle r="22" fill="#5c6e4f" stroke="#3a2a1d" stroke-width="2"/>
+      <text y="5" text-anchor="middle" font-size="14">🐎</text>
+      <text y="-34" text-anchor="middle" font-size="11" font-weight="bold" fill="#3a2a1d">第四關</text>
+      <text y="48" text-anchor="middle" font-size="10" fill="#6b5541">峽谷追擊</text>
+      <text y="60" text-anchor="middle" font-size="9" fill="#6b5541">動態追逐關卡</text>
+    </g>
+    <g transform="translate(700,150)">
+      <circle r="26" fill="#b5502e" stroke="#3a2a1d" stroke-width="2.5"/>
+      <text y="6" text-anchor="middle" font-size="16">🤠</text>
+      <text y="-38" text-anchor="middle" font-size="11" font-weight="bold" fill="#3a2a1d">第五關</text>
+      <text y="52" text-anchor="middle" font-size="10" fill="#6b5541">終幕小鎮</text>
+      <text y="64" text-anchor="middle" font-size="9" fill="#6b5541">最終頭目決戰</text>
+    </g>
+  </svg>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>06</span></div>
+</div>
+
+<!-- ============ PAGE 7 : LEVEL DETAIL 1-2 ============ -->
+<div class="page">
+  <div class="section-num">04 · 關卡設計</div>
+  <h2>關卡細節 Level Detail（一）</h2>
+
+  <h3>第一關：鐵路小鎮（教學關）</h3>
+  <svg viewBox="0 0 760 150" style="width:100%;height:150px;">
+    <rect width="760" height="150" fill="#e9c98a"/>
+    <rect y="110" width="760" height="40" fill="#8a4a2e"/>
+    <rect x="40" y="55" width="90" height="55" fill="#c98a4f" stroke="#3a2a1d" stroke-width="2"/>
+    <polygon points="40,55 85,25 130,55" fill="#7c3620"/>
+    <rect x="220" y="65" width="70" height="45" fill="#c98a4f" stroke="#3a2a1d" stroke-width="2"/>
+    <polygon points="220,65 255,38 290,65" fill="#7c3620"/>
+    <rect x="0" y="130" width="760" height="4" fill="#3a2a1d"/>
+    <!-- player -->
+    <g transform="translate(140,95)" fill="#3a2a1d"><rect width="14" height="26" rx="4"/><circle cx="7" cy="-6" r="7"/></g>
+    <!-- cover -->
+    <rect x="330" y="95" width="40" height="18" fill="#6b5541" stroke="#3a2a1d"/>
+    <!-- enemies -->
+    <g fill="#7a2a20"><rect x="430" y="92" width="12" height="24" rx="3"/><circle cx="436" cy="86" r="6"/></g>
+    <g fill="#7a2a20"><rect x="560" y="92" width="12" height="24" rx="3"/><circle cx="566" cy="86" r="6"/></g>
+    <!-- pickup -->
+    <circle cx="500" cy="108" r="6" fill="#c9922e" stroke="#3a2a1d"/>
+    <text x="400" y="30" text-anchor="middle" font-size="11" fill="#5c3b22">→ 教學提示：移動 / 掩體 / 射擊 / 補給 依序引導</text>
+  </svg>
+  <p><b>玩法重點：</b>引導玩家熟悉移動、掩體、射擊、拾取補給等基礎操作；敵人數量少、節奏慢。
+  <br><b>歷史知識卡片：</b>介紹橫貫大陸鐵路與鐵路小鎮的興起。</p>
+
+  <h3>第二關：淘金礦坑</h3>
+  <svg viewBox="0 0 760 150" style="width:100%;height:150px;">
+    <rect width="760" height="150" fill="#d8b878"/>
+    <rect y="115" width="760" height="35" fill="#5c3b22"/>
+    <polygon points="0,115 60,40 140,115" fill="#6b4a32"/>
+    <polygon points="500,115 600,30 700,115" fill="#6b4a32"/>
+    <rect x="300" y="80" width="18" height="35" fill="#7c3620"/>
+    <rect x="280" y="100" width="60" height="15" fill="#3a2a1d"/>
+    <!-- TNT barrel -->
+    <rect x="420" y="92" width="24" height="24" rx="3" fill="#b5502e" stroke="#3a2a1d" stroke-width="2"/>
+    <text x="432" y="109" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">TNT</text>
+    <g fill="#3a2a1d" transform="translate(150,98)"><rect width="14" height="26" rx="4"/><circle cx="7" cy="-6" r="7"/></g>
+    <g fill="#7a2a20"><rect x="560" y="95" width="12" height="24" rx="3"/><circle cx="566" cy="89" r="6"/></g>
+    <text x="400" y="30" text-anchor="middle" font-size="11" fill="#4a3220">→ 可破壞礦車 / 引爆炸藥桶清除成群敵人</text>
+  </svg>
+  <p><b>玩法重點：</b>加入可破壞場景物件（礦車、支架）與炸藥桶機制，製造清場爽快感；敵人開始分波出現。
+  <br><b>歷史知識卡片：</b>加州淘金熱與礦城的繁榮與崩壞。</p>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>07</span></div>
+</div>
+
+<!-- ============ PAGE 8 : LEVEL DETAIL 3-5 ============ -->
+<div class="page">
+  <div class="section-num">04 · 關卡設計</div>
+  <h2>關卡細節 Level Detail（二）</h2>
+
+  <h3>第三關：牧場夜襲</h3>
+  <svg viewBox="0 0 760 140" style="width:100%;height:140px;">
+    <rect width="760" height="140" fill="#242238"/>
+    <circle cx="680" cy="35" r="20" fill="#e9dca8"/>
+    <rect y="105" width="760" height="35" fill="#1a1930"/>
+    <rect x="60" y="60" width="100" height="45" fill="#3a3650"/>
+    <polygon points="60,60 110,30 160,60" fill="#2b2a3d"/>
+    <!-- torch light radius around player -->
+    <circle cx="260" cy="95" r="70" fill="#e9c98a" opacity="0.15"/>
+    <g fill="#f1e6d1" transform="translate(253,85)"><rect width="14" height="26" rx="4"/><circle cx="7" cy="-6" r="7"/></g>
+    <rect x="258" y="78" width="18" height="3" fill="#c9922e"/>
+    <g fill="#8a2a2a"><rect x="480" y="82" width="12" height="24" rx="3"/><circle cx="486" cy="76" r="6"/></g>
+    <text x="400" y="25" text-anchor="middle" font-size="11" fill="#cfc6e0">→ 視野僅限火把照明範圍，敵人可能從暗處偷襲</text>
+  </svg>
+  <p><b>玩法重點：</b>夜間關卡，視野限制在火把照明範圍內，考驗玩家的警覺與走位。
+  <br><b>歷史知識卡片：</b>牧場主與移民、原住民之間的土地衝突。</p>
+
+  <h3>第四關：峽谷追擊</h3>
+  <svg viewBox="0 0 760 140" style="width:100%;height:140px;">
+    <rect width="760" height="140" fill="#e3a569"/>
+    <polygon points="0,140 0,70 120,20 240,70 240,140" fill="#b5703d"/>
+    <polygon points="520,140 520,60 640,10 760,60 760,140" fill="#b5703d"/>
+    <rect y="115" width="760" height="25" fill="#8a4a2e"/>
+    <g transform="translate(300,100)" fill="#3a2a1d"><ellipse cx="20" cy="18" rx="24" ry="8"/><rect x="2" y="0" width="36" height="16" rx="6"/><rect width="14" height="20" rx="4"/></g>
+    <g transform="translate(470,98)" fill="#5c2a20"><ellipse cx="20" cy="18" rx="24" ry="8"/><rect x="2" y="0" width="36" height="16" rx="6"/><rect width="14" height="20" rx="4"/></g>
+    <text x="400" y="25" text-anchor="middle" font-size="11" fill="#5c3b22">→ 騎馬動態追逐，左右移動閃避障礙並反擊側翼敵人</text>
+  </svg>
+  <p><b>玩法重點：</b>騎馬追逐的動態關卡，畫面自動捲動，考驗閃避與反應節奏（視開發時程簡化為固定軌道）。
+  <br><b>歷史知識卡片：</b>驛馬快信與西部交通方式的演進。</p>
+
+  <h3>第五關：終幕小鎮（最終頭目）</h3>
+  <p><b>玩法重點：</b>清版小鎮戰鬥後，進入多階段頭目決鬥 QTE——第一階段拔槍反應、第二階段近戰連段、
+  第三階段最終一擊，呼應西部片經典「正午對決」場景。
+  <br><b>歷史知識卡片：</b>總結呈現：好萊塢西部片形象 vs. 真實拓荒時代樣貌的對照。</p>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>08</span></div>
+</div>
+
+<!-- ============ PAGE 9 : BOSS DUEL MECHANIC ============ -->
+<div class="page">
+  <div class="section-num">05 · 特色機制</div>
+  <h2>頭目決鬥機制 Boss Duel QTE</h2>
+  <p>每關尾聲的頭目戰以西部片經典的「對峙決鬥」為原型，分成三個階段，取代傳統清版射擊的
+  頭目戰型式，作為每關的情緒高潮。</p>
+
+  <svg viewBox="0 0 760 230" style="width:100%;height:230px;margin-top:6px;">
+    <g font-size="11">
+      <!-- stage 1 -->
+      <rect x="20" y="20" width="220" height="190" rx="10" fill="#f1e6d1" stroke="#b5502e" stroke-width="2"/>
+      <text x="130" y="45" text-anchor="middle" font-weight="bold" fill="#7c3620">階段一：對峙</text>
+      <circle cx="130" cy="95" r="34" fill="none" stroke="#c9922e" stroke-width="5" stroke-dasharray="190" stroke-dashoffset="60"/>
+      <text x="130" y="103" text-anchor="middle" font-size="22" font-weight="bold" fill="#3a2a1d">3</text>
+      <text x="130" y="150" text-anchor="middle" fill="#6b5541">倒數歸零瞬間</text>
+      <text x="130" y="165" text-anchor="middle" fill="#6b5541">按下指定鍵拔槍</text>
+      <text x="130" y="190" text-anchor="middle" fill="#b5502e" font-size="10">反應時間極短，測試手速</text>
+
+      <!-- stage 2 -->
+      <rect x="270" y="20" width="220" height="190" rx="10" fill="#f1e6d1" stroke="#c9922e" stroke-width="2"/>
+      <text x="380" y="45" text-anchor="middle" font-weight="bold" fill="#7c3620">階段二：近戰連段</text>
+      <rect x="320" y="75" width="40" height="40" rx="6" fill="#5c6e4f"/>
+      <text x="340" y="100" text-anchor="middle" fill="#fff" font-weight="bold">←</text>
+      <rect x="370" y="75" width="40" height="40" rx="6" fill="#5c6e4f"/>
+      <text x="390" y="100" text-anchor="middle" fill="#fff" font-weight="bold">→</text>
+      <rect x="420" y="75" width="40" height="40" rx="6" fill="#b5502e"/>
+      <text x="440" y="100" text-anchor="middle" fill="#fff" font-weight="bold">F</text>
+      <text x="380" y="150" text-anchor="middle" fill="#6b5541">依提示依序按鍵</text>
+      <text x="380" y="165" text-anchor="middle" fill="#6b5541">組成反擊連段</text>
+      <text x="380" y="190" text-anchor="middle" fill="#b5502e" font-size="10">連續命中可觸發處決動畫</text>
+
+      <!-- stage 3 -->
+      <rect x="520" y="20" width="220" height="190" rx="10" fill="#2b2a3d" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="630" y="45" text-anchor="middle" font-weight="bold" fill="#c9922e">階段三：致命一擊</text>
+      <circle cx="630" cy="110" r="38" fill="none" stroke="#b5502e" stroke-width="4"/>
+      <circle cx="630" cy="110" r="4" fill="#b5502e"/>
+      <line x1="630" y1="72" x2="630" y2="148" stroke="#b5502e" stroke-width="1"/>
+      <line x1="592" y1="110" x2="668" y2="110" stroke="#b5502e" stroke-width="1"/>
+      <text x="630" y="165" text-anchor="middle" fill="#dcd2c0">瞄準弱點區域</text>
+      <text x="630" y="180" text-anchor="middle" fill="#dcd2c0">點擊完成決鬥</text>
+    </g>
+    <path d="M242,110 L268,110" stroke="#7c3620" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M492,110 L518,110" stroke="#7c3620" stroke-width="3" marker-end="url(#arrow)"/>
+  </svg>
+  <p><b>失敗機制：</b>任一階段操作失誤即扣血並重新挑戰該階段，不會直接回到關卡開頭，降低挫折感。</p>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>09</span></div>
+</div>
+
+<!-- ============ PAGE 10 : UI MOCKUP ============ -->
+<div class="page">
+  <div class="section-num">06 · 介面設計</div>
+  <h2>UI / HUD 介面示意 Interface Mockup</h2>
+  <p>介面走西部復古風格，以羊皮紙與鐵件質感呈現血量、彈藥與分數資訊，盡量保持畫面簡潔不遮擋戰鬥視線。</p>
+
+  <svg viewBox="0 0 760 420" style="width:100%;height:420px;margin-top:6px;">
+    <rect width="760" height="420" fill="#cf9a5c"/>
+    <rect y="330" width="760" height="90" fill="#8a4a2e"/>
+    <polygon points="40,330 110,270 180,330" fill="#7c3620"/>
+    <polygon points="600,330 680,250 760,330" fill="#7c3620"/>
+    <g fill="#3a2a1d" transform="translate(360,300)"><rect width="18" height="32" rx="5"/><circle cx="9" cy="-9" r="9"/></g>
+    <g fill="#7a2a20"><rect x="520" y="300" width="14" height="28" rx="4"/><circle cx="527" cy="292" r="7"/></g>
+
+    <!-- HUD top left: health -->
+    <g transform="translate(20,20)">
+      <rect width="230" height="30" rx="6" fill="#2b1c10" opacity="0.8"/>
+      <text x="10" y="20" fill="#f1e6d1" font-size="11" font-weight="bold">HP</text>
+      <rect x="35" y="7" width="185" height="16" rx="4" fill="#4a3220"/>
+      <rect x="35" y="7" width="140" height="16" rx="4" fill="#b5502e"/>
+    </g>
+    <!-- ammo bottom left -->
+    <g transform="translate(20,370)">
+      <rect width="150" height="34" rx="6" fill="#2b1c10" opacity="0.8"/>
+      <text x="12" y="23" fill="#f1e6d1" font-size="13" font-weight="bold">彈藥 6 / 6</text>
+    </g>
+    <!-- score top right -->
+    <g transform="translate(560,20)">
+      <rect width="180" height="30" rx="6" fill="#2b1c10" opacity="0.8"/>
+      <text x="14" y="20" fill="#c9922e" font-size="12" font-weight="bold">賞金：$1,250</text>
+    </g>
+    <!-- minimap -->
+    <g transform="translate(600,370)">
+      <rect width="140" height="34" rx="6" fill="#2b1c10" opacity="0.8"/>
+      <circle cx="18" cy="17" r="6" fill="#c9922e"/>
+      <line x1="30" y1="17" x2="125" y2="17" stroke="#6b5541" stroke-width="3"/>
+      <circle cx="125" cy="17" r="5" fill="#b5502e"/>
+      <text x="75" y="30" text-anchor="middle" fill="#dcd2c0" font-size="8">關卡進度</text>
+    </g>
+    <!-- history fact popup -->
+    <g transform="translate(260,150)">
+      <rect width="240" height="110" rx="8" fill="#f1e6d1" stroke="#7c3620" stroke-width="2"/>
+      <text x="14" y="24" fill="#7c3620" font-size="11" font-weight="bold">📜 歷史小知識</text>
+      <text x="14" y="46" fill="#3a2a1d" font-size="10">1869 年橫貫大陸鐵路完工，</text>
+      <text x="14" y="62" fill="#3a2a1d" font-size="10">大幅縮短東西岸移動時間，</text>
+      <text x="14" y="78" fill="#3a2a1d" font-size="10">也帶動沿線小鎮快速興起。</text>
+      <text x="14" y="98" fill="#9a7b4f" font-size="9">— 關卡過場彈出，可跳過</text>
+    </g>
+  </svg>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>10</span></div>
+</div>
+
+<!-- ============ PAGE 11 : ART STYLE ============ -->
+<div class="page">
+  <div class="section-num">07 · 美術風格</div>
+  <h2>美術風格參考 Art Direction</h2>
+  <p>整體美術走「復古西部明信片」風格：暖色調大地色系搭配剪影式人物，白天場景明亮乾燥，
+  夜晚場景則轉為冷色調配合火把暖光點綴，強化氛圍對比。</p>
+
+  <h3>主色票 Color Palette</h3>
+  <div class="swatch">
+    <div><span style="background:#e9c98a"></span>沙漠土黃</div>
+    <div><span style="background:#b5502e"></span>鐵鏽紅</div>
+    <div><span style="background:#7c3620"></span>深赭紅</div>
+    <div><span style="background:#c9922e"></span>黃昏金</div>
+    <div><span style="background:#5c6e4f"></span>仙人掌綠</div>
+    <div><span style="background:#2b2a3d"></span>夜幕藍紫</div>
+    <div><span style="background:#3a2a1d"></span>剪影黑棕</div>
+    <div><span style="background:#faf4e8"></span>羊皮紙底</div>
+  </div>
+
+  <h3>角色剪影風格</h3>
+  <svg viewBox="0 0 760 130" style="width:100%;height:130px;">
+    <rect width="760" height="130" fill="#f1e6d1"/>
+    <g fill="#3a2a1d" transform="translate(60,25)"><rect width="18" height="34" rx="5"/><circle cx="9" cy="-9" r="9"/><rect x="2" y="-18" width="20" height="6" rx="2"/></g>
+    <text x="80" y="110" text-anchor="middle" font-size="10" fill="#6b5541">玩家：寬邊帽＋風衣剪影</text>
+
+    <g fill="#7a2a20" transform="translate(250,30)"><rect width="16" height="30" rx="4"/><circle cx="8" cy="-8" r="8"/></g>
+    <text x="260" y="110" text-anchor="middle" font-size="10" fill="#6b5541">雜兵：深紅色調區分敵我</text>
+
+    <g fill="#b5502e" transform="translate(420,18)"><rect width="22" height="40" rx="6"/><circle cx="11" cy="-11" r="11"/><rect x="2" y="-22" width="24" height="7" rx="2"/></g>
+    <text x="432" y="110" text-anchor="middle" font-size="10" fill="#6b5541">頭目：體型更大＋披肩剪影</text>
+
+    <g transform="translate(560,20)">
+      <rect width="20" height="20" fill="#c9922e"/>
+      <text x="10" y="45" text-anchor="middle" font-size="10" fill="#6b5541">補給：高彩度強調</text>
+    </g>
+    <g transform="translate(650,15)">
+      <rect width="26" height="26" rx="4" fill="#5c3b22" stroke="#3a2a1d" stroke-width="2"/>
+      <text x="13" y="50" text-anchor="middle" font-size="10" fill="#6b5541">掩體：暗棕色塊</text>
+    </g>
+  </svg>
+  <div class="footer"><span>期中專案．遊戲企畫書</span><span>11</span></div>
+</div>
+
+</body>
+</html>
